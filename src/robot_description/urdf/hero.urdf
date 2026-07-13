@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<robot name="hero">
+  <!-- 定义 chassis -->
+  <link name="chassis">
+    <visual>
+      <geometry>
+        <box size="0.06 0.06 0.06"/> <!-- 长宽高 0.2m x 0.2m x 0.15m -->
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="blue">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+  </link>
+
+    <!-- 定义 front_mid360 -->
+  <link name="front_mid360">
+    <visual>
+      <geometry>
+        <cylinder length="0.04" radius="0.025"/>
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="white">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 定义 base_footprint -->
+  <link name="base_footprint">
+    <visual>
+      <geometry>
+        <box size="0.4 0.4 0.05"/> <!-- 长宽高 0.2m x 0.2m x 0.15m -->
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="blue">
+        <color rgba="0 0 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 定义 gimbal_yaw -->
+  <link name="gimbal_yaw">
+    <visual>
+      <geometry>
+        <cylinder length="0.1" radius="0.02"/> <!-- 长宽高 0.2m x 0.2m x 0.15m -->
+      </geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="blue">
+        <color rgba="1 1 1 1"/>
+      </material>
+    </visual>
+  </link>
+
+    <!-- 定义连接 chassis 和 front_mid360 的关节 -->
+  <joint name="chassis2front_mid360" type="fixed">
+    <parent link="chassis"/>
+    <child link="front_mid360"/>
+    <origin xyz="0.15 0 -0.2" rpy="0 0 0"/>
+  </joint>
+
+    <!-- 定义连接 base_footprint 和 chassis 的关节 -->
+  <joint name="base_footprint2chassis" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+  </joint>
+
+    <!-- 定义连接 base_footprint 和 front_mid360 的关节 -->
+  <!-- <joint name="base_footprint2lidar_frame" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="front_mid360"/>
+    <origin xyz="0.15 0 0.4" rpy="0 0 0"/>
+  </joint> -->
+
+    <!-- 定义连接 chassis 和 front_mid360 的关节 -->
+  <joint name="chassis2gimbal_yaw" type="fixed">
+    <parent link="chassis"/>
+    <child link="gimbal_yaw"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+  </joint>
+
+    <!-- 定义连接 front_mid360 和 gimbal_yaw 的关节 -->
+  <!-- <joint name="base_footprint2lidar_frame" type="fixed">
+    <parent link="gimbal_yaw"/>
+    <child link="front_mid360"/>
+    <origin xyz="0.15 0 0.4" rpy="0 0 0"/>
+  </joint> -->
+
+</robot>

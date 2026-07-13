@@ -1,0 +1,16 @@
+# 忽略点云数据文件（解决之前的超限问题）
+*.pcd
+*.ply
+*.bag
+
+# 忽略编译产生的文件
+build/
+devel/
+install/
+*.o
+*.so
+*.a
+
+# 忽略 IDE 配置
+.vscode/
+.idea/
