@@ -81,8 +81,6 @@ void LoamInterfaceNode::odometryCallback(const nav_msgs::msg::Odometry::ConstSha
     }
   }
 
-  RCLCPP_INFO(this->get_logger(),"////////////////%s",msg->header.frame_id.c_str());
-
   // Transform the odometry_msg (based lidar_odom) to the odom frame
   tf2::Transform tf_lidar_odom_to_lidar;
   tf2::fromMsg(msg->pose.pose, tf_lidar_odom_to_lidar);//front_mid360在起始点lidar_odom系的位置
@@ -99,6 +97,11 @@ void LoamInterfaceNode::odometryCallback(const nav_msgs::msg::Odometry::ConstSha
   out.pose.pose.position.z = origin.z();
   out.pose.pose.orientation = tf2::toMsg(tf_odom_to_lidar.getRotation());//里程计的四元数部分
 
+  RCLCPP_INFO(this->get_logger(),"--------------------------------------------------");
+  RCLCPP_INFO(this->get_logger(),"////////////////header_frame_id:%s",msg->header.frame_id.c_str());
+  RCLCPP_INFO(this->get_logger(),"////////////////x:%f",origin.x());
+  RCLCPP_INFO(this->get_logger(),"////////////////y:%f",origin.y());
+  RCLCPP_INFO(this->get_logger(),"////////////////z:%f",origin.z());
   odom_pub_->publish(out);
 }
 

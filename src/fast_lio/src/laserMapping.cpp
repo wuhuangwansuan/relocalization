@@ -63,6 +63,9 @@
 #include "preprocess.h"
 #include <ikd-Tree/ikd_Tree.h>
 
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
+#include <tf2/LinearMath/Transform.h>
+
 #define INIT_TIME           (0.1)
 #define LASER_POINT_COV     (0.001)
 #define MAXN                (720000)
@@ -647,17 +650,16 @@ void publish_odometry(const rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPt
         odomAftMapped.pose.covariance[i*6 + 5] = P(k, 2);
     }
 
+    //修改了body和lidar_frame的tf树
     geometry_msgs::msg::TransformStamped trans;
-    trans.header.frame_id = "lidar_odom";
-    trans.child_frame_id = "body";
+    tf2::Transform tf_trans;
+    tf2::fromMsg(odomAftMapped.pose.pose,tf_trans);
+    trans.header.frame_id = "front_mid360";
+    trans.child_frame_id = "lidar_odom";
+    tf2::Transform tf_retrans = tf_trans.inverse();
     trans.header.stamp = get_ros_time(lidar_end_time);
-    trans.transform.translation.x = odomAftMapped.pose.pose.position.x;
-    trans.transform.translation.y = odomAftMapped.pose.pose.position.y;
-    trans.transform.translation.z = odomAftMapped.pose.pose.position.z;
-    trans.transform.rotation.w = odomAftMapped.pose.pose.orientation.w;
-    trans.transform.rotation.x = odomAftMapped.pose.pose.orientation.x;
-    trans.transform.rotation.y = odomAftMapped.pose.pose.orientation.y;
-    trans.transform.rotation.z = odomAftMapped.pose.pose.orientation.z;
+    trans.transform.translation = tf2::toMsg(tf_retrans.getOrigin());
+    trans.transform.rotation = tf2::toMsg(tf_retrans.getRotation());
     tf_br->sendTransform(trans);
 }
 
@@ -1172,8 +1174,8 @@ int main(int argc, char** argv)
     /* 2. pcd save will largely influence the real-time performences **/
     if (pcl_wait_save->size() > 0 && pcd_save_en)
     {
-        string file_name = string("test_7_9_0023.pcd");
-        string all_points_dir(string(string(ROOT_DIR) + "PCD/") + file_name);
+        string file_name = string("test_map.pcd");
+        string all_points_dir(string("/home/whws/code/relocalization/src/nav_bringup/pcd") + file_name);////待验证///
         pcl::PCDWriter pcd_writer;
         cout << "current scan saved to /PCD/" << file_name<<endl;
         pcd_writer.writeBinary(all_points_dir, *pcl_wait_save);
